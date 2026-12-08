@@ -1,2 +1,2 @@
 ## Changelog   
-* 70e40870641bf9f0c35ab1d036d18078c8f5a746 feat: [PDO-1360] gsm_squadron_template data source 가 project 와 이름으로 템플릿을 찾는다 (!46)
+* b62cb289608a8b523525b60b64bf9e1ccf633e6b fix: [PDO-1492] gsm_squadron 등 리소스 생성 직후 조회 실패 시 state ID 누락 수정 (!47)
