@@ -1,2 +1,2 @@
 ## Changelog   
-* b62cb289608a8b523525b60b64bf9e1ccf633e6b fix: [PDO-1492] gsm_squadron 등 리소스 생성 직후 조회 실패 시 state ID 누락 수정 (!47)
+* 21521f2f8d6588de372952487c2e1f6ea049c1ac fix: [PDO-1360] provider 초기화 시 불필요한 ListProjects 조기 호출 제거 (!48)
