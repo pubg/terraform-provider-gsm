@@ -14,10 +14,14 @@ description: |-
 
 ```terraform
 resource "gsm_project" "test_project" {
+  # GSM reserves the exact name "projects" for project applications.
   name        = "test-project"
   description = "Project for the test game"
 
-  # Replaces every annotation on the project, including ones set outside Terraform. Removing the argument clears them.
+  # For new tenants, specify the PGS project independently of the GSM tenant name.
+  # console_project_id = "pubg"
+
+  # Removing this map clears custom annotations and keeps the PGS association.
   annotations = {
     "example.com/owner" = "devops"
   }
@@ -33,7 +37,8 @@ resource "gsm_project" "test_project" {
 
 ### Optional
 
-- `annotations` (Map of String) Annotations for the project (arbitrary key-value metadata). They replace every annotation on the project, so removing the argument clears them.
+- `annotations` (Map of String) Replaces project annotations except the server-managed pgs.pubg.io/project-id. Removing this argument clears the other annotations.
+- `console_project_id` (String) PGS Console project ID requested when creating the GSM tenant. When omitted, GSM determines the association. Terraform reads the server's value and cannot change it on an existing tenant.
 - `description` (String) Description is the description of the project. When omitted, the existing description is left as it is.
 - `profile` (String) Name of a profile block of the provider configuration. Required when the provider configuration has more than one profile block. With one profile block, that profile is used when this is not set
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
